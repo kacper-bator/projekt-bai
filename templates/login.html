@@ -2,6 +2,24 @@
 {% block content %}
 <h1>Logowanie</h1>
 
+{% if mode == "secure" %}
+{# WARSTWA KLIENTA: atrybuty HTML5 (required, pattern, minlength) dają
+   szybką informację zwrotną w przeglądarce. UWAGA: to tylko wygoda –
+   prawdziwą walidację robi serwer, bo tę warstwę da się obejść. #}
+<form method="post" class="form">
+    <label>Login
+        <input type="text" name="username" autocomplete="off"
+               required pattern="[A-Za-z0-9_.]{3,30}"
+               title="3–30 znaków: litery, cyfry, kropka, podkreślenie">
+    </label>
+    <label>Hasło
+        <input type="password" name="password" autocomplete="off"
+               required minlength="4" maxlength="100">
+    </label>
+    <button type="submit" class="btn">Zaloguj</button>
+</form>
+{% else %}
+{# WERSJA PODATNA: brak jakiejkolwiek walidacji, pola tekstowe wprost. #}
 <form method="post" class="form">
     <label>Login
         <input type="text" name="username" autocomplete="off">
@@ -11,6 +29,7 @@
     </label>
     <button type="submit" class="btn">Zaloguj</button>
 </form>
+{% endif %}
 
 {% if message %}
 <div class="result">{{ message }}</div>

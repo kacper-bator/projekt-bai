@@ -10,8 +10,14 @@
     <header>
         <a href="{{ url_for('index') }}" class="logo">🔐 Bezpieczeństwo aplikacji</a>
         <nav>
-            <a href="{{ url_for('vulnerable_login') }}">Logowanie</a>
-            <a href="{{ url_for('vulnerable_comments') }}">Komentarze</a>
+            <span class="nav-group">Podatne:
+                <a href="{{ url_for('vulnerable_login') }}">logowanie</a>
+                <a href="{{ url_for('vulnerable_comments') }}">komentarze</a>
+            </span>
+            <span class="nav-group">Bezpieczne:
+                <a href="{{ url_for('secure_login') }}">logowanie</a>
+                <a href="{{ url_for('secure_comments') }}">komentarze</a>
+            </span>
         </nav>
     </header>
 

@@ -17,6 +17,7 @@ Trasy (routes):
 
 from flask import Flask, request, render_template, redirect, url_for
 from database import get_connection, init_db
+import validators
 import os
 
 app = Flask(__name__)
@@ -104,6 +105,85 @@ def vulnerable_comments():
     comments = conn.execute("SELECT * FROM comments ORDER BY id DESC").fetchall()
     conn.close()
     return render_template("comments.html", mode="vulnerable", comments=comments)
+
+
+# ==================================================================
+#  WERSJA ZABEZPIECZONA
+# ==================================================================
+
+# ------------------------------------------------------------------
+#  1) Logowanie odporne na SQL Injection
+# ------------------------------------------------------------------
+@app.route("/secure/login", methods=["GET", "POST"])
+def secure_login():
+    message = None
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+
+        # KROK 1: walidacja wejścia (whitelista). Złośliwe payloady jak
+        #         "admin' -- " nie przechodzą przez wzorzec dozwolonych znaków.
+        ok_u, err_u = validators.validate_username(username)
+        ok_p, err_p = validators.validate_password(password)
+        if not ok_u or not ok_p:
+            message = err_u or err_p
+            return render_template("login.html", mode="secure", message=message)
+
+        # KROK 2: zapytanie PARAMETRYZOWANE. Znaki zapytania (?) to miejsca,
+        #         w które sterownik bazy wstawia dane jako WARTOŚCI, nigdy jako
+        #         część kodu SQL. To eliminuje SQL Injection u źródła.
+        conn = get_connection()
+        user = conn.execute(
+            "SELECT * FROM users WHERE username = ? AND password = ?",
+            (username, password),
+        ).fetchone()
+        conn.close()
+
+        if user:
+            message = f"Zalogowano jako: {user['username']} (rola: {user['role']})"
+        else:
+            message = "Błędny login lub hasło."
+
+        return render_template("login.html", mode="secure", message=message)
+
+    return render_template("login.html", mode="secure", message=None)
+
+
+# ------------------------------------------------------------------
+#  2) Komentarze odporne na XSS
+# ------------------------------------------------------------------
+@app.route("/secure/comments", methods=["GET", "POST"])
+def secure_comments():
+    error = None
+    if request.method == "POST":
+        author = request.form.get("author", "")
+        content = request.form.get("content", "")
+
+        # KROK 1: walidacja wejścia.
+        ok_a, err_a = validators.validate_author(author)
+        ok_c, err_c = validators.validate_content(content)
+        if not ok_a or not ok_c:
+            error = err_a or err_c
+        else:
+            # KROK 2: sanityzacja treści (usunięcie/escapowanie HTML i JS)
+            #         PRZED zapisem do bazy.
+            clean_content = validators.sanitize_comment(content)
+
+            conn = get_connection()
+            conn.execute(
+                "INSERT INTO comments (author, content) VALUES (?, ?)",
+                (author, clean_content),
+            )
+            conn.commit()
+            conn.close()
+            return redirect(url_for("secure_comments"))
+
+    conn = get_connection()
+    comments = conn.execute("SELECT * FROM comments ORDER BY id DESC").fetchall()
+    conn.close()
+    # KROK 3 (obrona w głąb): szablon w trybie 'secure' NIE używa filtra
+    # |safe, więc Jinja2 dodatkowo automatycznie escapuje treść na wyjściu.
+    return render_template("comments.html", mode="secure", comments=comments, error=error)
 
 
 if __name__ == "__main__":

@@ -54,9 +54,18 @@ webapp-security-project/
 ## Status (mapa drogowa)
 - [x] Faza 0 – setup projektu
 - [x] Faza 1 – aplikacja w wersji podatnej (SQLi + XSS)
-- [ ] Faza 2 – demonstracja ataków (payloady, zrzuty)
-- [ ] Faza 3 – walidacja dwuwarstwowa + sanityzacja (wersja bezpieczna)
+- [x] Faza 2 – katalog ataków / scenariusz (docs/faza2_katalog_atakow.md)
+- [x] Faza 3 – walidacja dwuwarstwowa + sanityzacja (wersja bezpieczna)
 - [ ] Faza 4 – testy jednostkowe
-- [ ] Faza 5 – testy penetracyjne (sqlmap, OWASP ZAP)
+- [ ] Faza 5 – testy penetracyjne (sqlmap, OWASP ZAP) + zrzuty ekranu
 - [ ] Faza 6 – mapowanie OWASP, raport, prezentacja
+
+## Trasy aplikacji
+| Trasa | Opis |
+|-------|------|
+| `/` | strona główna |
+| `/vulnerable/login` | logowanie PODATNE na SQL Injection |
+| `/vulnerable/comments` | komentarze PODATNE na XSS |
+| `/secure/login` | logowanie odporne na SQLi (walidacja + zapytania parametryzowane) |
+| `/secure/comments` | komentarze odporne na XSS (walidacja + sanityzacja + escaping) |
 ```

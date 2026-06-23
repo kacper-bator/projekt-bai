@@ -2,6 +2,23 @@
 {% block content %}
 <h1>Komentarze</h1>
 
+{% if error %}
+<div class="result error">{{ error }}</div>
+{% endif %}
+
+{% if mode == "secure" %}
+{# WARSTWA KLIENTA: walidacja HTML5 dla wygody użytkownika. #}
+<form method="post" class="form">
+    <label>Autor
+        <input type="text" name="author" autocomplete="off"
+               required maxlength="40">
+    </label>
+    <label>Treść komentarza
+        <textarea name="content" rows="3" required maxlength="500"></textarea>
+    </label>
+    <button type="submit" class="btn">Dodaj komentarz</button>
+</form>
+{% else %}
 <form method="post" class="form">
     <label>Autor
         <input type="text" name="author" autocomplete="off">
@@ -11,6 +28,7 @@
     </label>
     <button type="submit" class="btn">Dodaj komentarz</button>
 </form>
+{% endif %}
 
 <h2>Dodane komentarze</h2>
 <ul class="comments">
@@ -18,12 +36,13 @@
     <li>
         <span class="author">{{ c.author }}</span>:
         {% if mode == "vulnerable" %}
-            {# !!! PODATNOŚĆ XSS: filtr |safe wyłącza automatyczne
-               escapowanie Jinja2, więc kod HTML/JS z komentarza
-               zostanie wykonany w przeglądarce. #}
+            {# !!! PODATNOSC XSS: filtr |safe wylacza automatyczne
+               escapowanie Jinja2, wiec kod HTML/JS z komentarza
+               zostanie wykonany w przegladarce. #}
             <span class="content">{{ c.content | safe }}</span>
         {% else %}
-            {# Wersja bezpieczna: Jinja2 escapuje treść automatycznie. #}
+            {# Wersja bezpieczna: tresc jest juz zsanityzowana przy zapisie,
+               a dodatkowo Jinja2 automatycznie ja escapuje na wyjsciu. #}
             <span class="content">{{ c.content }}</span>
         {% endif %}
     </li>

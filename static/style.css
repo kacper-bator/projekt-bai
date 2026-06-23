@@ -106,3 +106,10 @@ footer {
     padding: 2rem 1rem;
     font-size: 0.9rem;
 }
+
+/* Nawigacja z grupami wersji */
+.nav-group { color: #8a93b2; font-size: 0.85rem; margin-left: 1.2rem; }
+.nav-group a { margin-left: 0.5rem; }
+
+/* Komunikat błędu walidacji */
+.result.error { border-left-color: #a40000; background: #ffe9e9; color: #a40000; }
