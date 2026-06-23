@@ -33,6 +33,16 @@ python app.py
 
 Aplikacja dostępna pod adresem: http://127.0.0.1:5000
 
+## Uruchamianie testów
+
+```bash
+pytest          # uruchom wszystkie testy
+pytest -v       # tryb szczegółowy (lista testów)
+```
+
+Testy znajdują się w folderze `tests/` i działają na osobnej, tymczasowej
+bazie danych, więc nie naruszają Twojej roboczej bazy `app.db`.
+
 ## Konta testowe
 | login | hasło               | rola  |
 |-------|---------------------|-------|
@@ -56,7 +66,7 @@ webapp-security-project/
 - [x] Faza 1 – aplikacja w wersji podatnej (SQLi + XSS)
 - [x] Faza 2 – katalog ataków / scenariusz (docs/faza2_katalog_atakow.md)
 - [x] Faza 3 – walidacja dwuwarstwowa + sanityzacja (wersja bezpieczna)
-- [ ] Faza 4 – testy jednostkowe
+- [x] Faza 4 – testy jednostkowe (21 testów, folder tests/)
 - [ ] Faza 5 – testy penetracyjne (sqlmap, OWASP ZAP) + zrzuty ekranu
 - [ ] Faza 6 – mapowanie OWASP, raport, prezentacja
 
