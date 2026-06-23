@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Projekt – Bezpieczeństwo aplikacji{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}" class="logo">🔐 Bezpieczeństwo aplikacji</a>
+        <nav>
+            <a href="{{ url_for('vulnerable_login') }}">Logowanie</a>
+            <a href="{{ url_for('vulnerable_comments') }}">Komentarze</a>
+        </nav>
+    </header>
+
+    {% if mode == "vulnerable" %}
+    <div class="banner banner-danger">
+        ⚠️ Wersja PODATNA – zawiera celowe luki bezpieczeństwa (tryb demonstracyjny)
+    </div>
+    {% elif mode == "secure" %}
+    <div class="banner banner-safe">
+        ✅ Wersja ZABEZPIECZONA
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        Projekt zaliczeniowy – środowisko lokalne, wyłącznie do celów edukacyjnych.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Komentarze</h1>
+
+<form method="post" class="form">
+    <label>Autor
+        <input type="text" name="author" autocomplete="off">
+    </label>
+    <label>Treść komentarza
+        <textarea name="content" rows="3"></textarea>
+    </label>
+    <button type="submit" class="btn">Dodaj komentarz</button>
+</form>
+
+<h2>Dodane komentarze</h2>
+<ul class="comments">
+    {% for c in comments %}
+    <li>
+        <span class="author">{{ c.author }}</span>:
+        {% if mode == "vulnerable" %}
+            {# !!! PODATNOŚĆ XSS: filtr |safe wyłącza automatyczne
+               escapowanie Jinja2, więc kod HTML/JS z komentarza
+               zostanie wykonany w przeglądarce. #}
+            <span class="content">{{ c.content | safe }}</span>
+        {% else %}
+            {# Wersja bezpieczna: Jinja2 escapuje treść automatycznie. #}
+            <span class="content">{{ c.content }}</span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

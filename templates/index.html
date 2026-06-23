@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Projekt: analiza i obrona przed SQL Injection oraz XSS</h1>
+
+<p>
+    Ta aplikacja służy do zbadania dwóch podatności występujących
+    w aplikacjach webowych oraz do zademonstrowania skuteczności
+    wdrożonych zabezpieczeń.
+</p>
+
+<div class="card-grid">
+    <div class="card">
+        <h2>1. SQL Injection</h2>
+        <p>Formularz logowania, w którym dane użytkownika trafiają do zapytania SQL.</p>
+        <a class="btn" href="{{ url_for('vulnerable_login') }}">Otwórz logowanie</a>
+    </div>
+    <div class="card">
+        <h2>2. Cross-Site Scripting (XSS)</h2>
+        <p>Komentarze, których treść jest wyświetlana innym użytkownikom.</p>
+        <a class="btn" href="{{ url_for('vulnerable_comments') }}">Otwórz komentarze</a>
+    </div>
+</div>
+
+<p class="note">
+    Konta testowe: <code>admin / SuperTajneHaslo123</code>,
+    <code>jan / jan1234</code>.
+</p>
+{% endblock %}

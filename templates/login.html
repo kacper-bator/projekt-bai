@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Logowanie</h1>
+
+<form method="post" class="form">
+    <label>Login
+        <input type="text" name="username" autocomplete="off">
+    </label>
+    <label>Hasło
+        <input type="text" name="password" autocomplete="off">
+    </label>
+    <button type="submit" class="btn">Zaloguj</button>
+</form>
+
+{% if message %}
+<div class="result">{{ message }}</div>
+{% endif %}
+
+{% if executed_query %}
+<div class="query-box">
+    <strong>Wykonane zapytanie SQL:</strong>
+    <pre>{{ executed_query }}</pre>
+</div>
+{% endif %}
+{% endblock %}
