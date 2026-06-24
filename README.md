@@ -67,7 +67,7 @@ webapp-security-project/
 - [x] Faza 2 – katalog ataków / scenariusz (docs/faza2_katalog_atakow.md)
 - [x] Faza 3 – walidacja dwuwarstwowa + sanityzacja (wersja bezpieczna)
 - [x] Faza 4 – testy jednostkowe (21 testów, folder tests/)
-- [ ] Faza 5 – testy penetracyjne (sqlmap, OWASP ZAP) + zrzuty ekranu
+- [x] Faza 5 – testy penetracyjne: sqlmap + OWASP ZAP (docs/faza5_testy_penetracyjne.md)
 - [ ] Faza 6 – mapowanie OWASP, raport, prezentacja
 
 ## Trasy aplikacji

